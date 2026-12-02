@@ -2,10 +2,14 @@
 
 Example, from the project folder:
     python src/match.py checkpoints/old_model.pt checkpoints/chess_model.pt
+
+To measure lookahead, use one model twice and search deeper with one side:
+    python src/match.py checkpoints/chess_model.pt checkpoints/chess_model.pt --new-depth 2
 """
 import argparse
 import math
 import random
+from collections import Counter
 from pathlib import Path
 
 import chess
@@ -13,6 +17,7 @@ import torch
 
 from game import choose_move
 from model import ChessModel
+from search import choose_move_search
 
 OPENING_PLIES = 4      # random half-moves before the models take over
 MAX_PLIES = 200        # longer games count as draws
@@ -42,20 +47,33 @@ def random_opening(rng):
             return board
 
 
+def pick_move(board, player):
+    model, depth = player
+    # Depth 1 is the original move selection, with no lookahead.
+    if depth == 1:
+        return choose_move(board, model)
+    return choose_move_search(board, model, depth)
+
+
 def play_game(opening, white, black):
-    """Return White's score: 1 for a win, 0.5 for a draw, 0 for a loss."""
+    """Return White's score (1, 0.5 or 0) and the reason the game ended."""
     board = opening.copy()
 
     while not board.is_game_over(claim_draw=True) and board.ply() < MAX_PLIES:
-        model = white if board.turn == chess.WHITE else black
-        board.push(choose_move(board, model))
+        player = white if board.turn == chess.WHITE else black
+        board.push(pick_move(board, player))
 
     outcome = board.outcome(claim_draw=True)
 
-    if outcome is None or outcome.winner is None:
-        return 0.5
+    if outcome is None:
+        return 0.5, "move limit"
 
-    return 1.0 if outcome.winner == chess.WHITE else 0.0
+    reason = outcome.termination.name.lower().replace("_", " ")
+
+    if outcome.winner is None:
+        return 0.5, reason
+
+    return (1.0 if outcome.winner == chess.WHITE else 0.0), reason
 
 
 def elo_difference(score):
@@ -94,34 +112,46 @@ def main():
     parser.add_argument("new_model")
     parser.add_argument("--games", type=int, default=200, help="even number of games")
     parser.add_argument("--seed", type=int, default=1, help="same seed, same openings")
+    parser.add_argument("--old-depth", type=int, default=1, help="lookahead for the old player")
+    parser.add_argument("--new-depth", type=int, default=1, help="lookahead for the new player")
     args = parser.parse_args()
 
     if args.games < 2 or args.games % 2:
         parser.error("--games must be an even number, at least 2")
+    if args.old_depth < 1 or args.new_depth < 1:
+        parser.error("depth must be at least 1")
 
-    old = load_model(args.old_model)
-    new = load_model(args.new_model)
+    old = (load_model(args.old_model), args.old_depth)
+    new = (load_model(args.new_model), args.new_depth)
     rng = random.Random(args.seed)
 
     wins = draws = losses = 0
     pair_scores = []
 
-    for pair in range(1, args.games // 2 + 1):
-        opening = random_opening(rng)
+    endings = Counter()
 
-        # New model plays White, then Black, from the same position.
-        scores = [
-            play_game(opening, new, old),
-            1.0 - play_game(opening, old, new),
-        ]
+    try:
+        for pair in range(1, args.games // 2 + 1):
+            opening = random_opening(rng)
 
-        wins += scores.count(1.0)
-        draws += scores.count(0.5)
-        losses += scores.count(0.0)
-        pair_scores.append(sum(scores) / 2)
+            # New player takes White, then Black, from the same position.
+            white_score, first_reason = play_game(opening, new, old)
+            black_score, second_reason = play_game(opening, old, new)
+            scores = [white_score, 1.0 - black_score]
 
-        if pair % 10 == 0:
-            print(f"Games {pair * 2}/{args.games}: {wins}W {draws}D {losses}L")
+            wins += scores.count(1.0)
+            draws += scores.count(0.5)
+            losses += scores.count(0.0)
+            pair_scores.append(sum(scores) / 2)
+            endings.update([first_reason, second_reason])
+
+            if pair % 5 == 0:
+                print(f"Games {pair * 2}/{args.games}: {wins}W {draws}D {losses}L", flush=True)
+    except KeyboardInterrupt:
+        print("\nStopped early. Results from completed pairs:")
+
+    if not pair_scores:
+        raise SystemExit("No games were completed.")
 
     mean, low, high, verdict = summarize(pair_scores)
 
@@ -131,6 +161,10 @@ def main():
     if low is not None:
         print(f"Likely score range: {low:.1%} to {high:.1%}")
     print(verdict)
+
+    print("\nHow the games ended:")
+    for reason, count in endings.most_common():
+        print(f"  {reason}: {count}")
 
 
 if __name__ == "__main__":
