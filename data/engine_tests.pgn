@@ -1,0 +1,124 @@
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "ChessML"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+
+1. h3 c5 2. e3 Nc6 3. a3 e5 4. Qg4 d5 5. d3 Qa5+ 6. Nd2 Bxg4 7. g3 Bh5 8. Ra2
+Bg6 9. Be2 c4 10. e4 Qd8 11. exd5 Nb8 12. Rh2 h5 13. Kd1 cxd3 14. Bf1 e4 15.
+Rg2 dxc2+ 16. Kxc2 a6 17. Kc3 Rh6 18. Rh2 Qf6+ 19. Kc2 Qd8 20. Kc3 e3 21. Nc4
+Bb4+ 22. Kxb4 a5+ 23. Kc3 Qf6+ 24. Ne5 Qxe5+ 25. Kc4 b5+ 26. Kxb5 e2 27. Ka4
+Qd4+ 28. Kb3 a4# 0-1
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "ChessML"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+
+1. b4 e5 2. g4 d5 3. Bh3 Bxb4 4. f3 h5 5. f4 e4 6. f5 Qh4+ 7. Kf1 e3 8. Kg2
+Qf2# 0-1
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "ChessML"]
+[Result "1-0"]
+
+1. Nh3 a5 2. e4 Nc6 3. d4 b5 4. d5 f6 5. Bxb5 Kf7 6. dxc6 h6 7. cxd7 Rh7 8. O-O
+Rb8 9. c4 Rxb5 10. cxb5 g5 11. Qb3+ Kg7 12. dxc8=B Qxc8 13. e5 Qd7 14. Bd2 Qd5
+15. Qa4 Qd7 16. Qxa5 c6 17. Nf4 cxb5 18. Ne2 b4 19. Qa6 f5 20. Ng3 Qd5 21.
+Nxf5+ Kf7 22. h3 Qd7 23. Qc4+ Ke8 24. a3 Rf7 25. e6 Nf6 26. exd7+ Nxd7 27. Qc8#
+1-0
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "ChessML"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+
+1. b4 a5 2. g4 d5 3. Bh3 axb4 4. f4 e5 5. f5 Qh4+ 6. Kf1 Bc5 7. Kg2 Qf2# 0-1
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Stockfish 19"]
+[Black "ChessML"]
+[Result "1-0"]
+
+1. e3 b6 2. b4 a5 3. c3 Bb7 4. Bb2 Nc6 5. Qb3 f6 6. a4 axb4 7. h3 bxc3 8. Nxc3
+Ra6 9. Nf3 Na5 10. Qb5 e6 11. Qh5+ Ke7 12. e4 Qb8 13. Ba3+ c5 14. Bxa6 g5 15.
+Be2 h6 16. Ng1 Rh7 17. Qf3 g4 18. Qe3 f5 19. hxg4 fxg4 20. Rh4 Nf6 21. Qd3 Kf7
+22. Bxg4 Nc6 23. Bd1 Nd8 24. Nh3 b5 25. Bh5+ Ke7 26. axb5 Nxe4 27. Rxe4 d6 28.
+Rg4 d5 29. Qxh7+ Kd6 30. d4 e5 31. Rg6+ Ne6 32. dxc5# 1-0
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "ChessML"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+
+1. Nc3 d5 2. e3 Nf6 3. Qh5 Bg4 4. Bb5+ Bd7 5. a3 Bxb5 6. Qxf7+ Kxf7 7. d3 a6 8.
+Ke2 Bc6 9. g4 e6 10. f4 Be7 11. g5 d4 12. g6+ Kg8 13. Rb1 a5 14. Ra1 hxg6 15.
+Nf3 dxc3 16. Re1 Bxf3+ 17. Kf1 e5 18. Kg1 cxb2 19. Bxb2 Qd7 20. fxe5 Qg4+ 21.
+Kf1 Qg2# 0-1
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 19"]
+[Black "ChessML"]
+[Result "1-0"]
+
+1. e3 e6 2. Nf3 Qh4 3. Nxh4 Bc5 4. a3 a5 5. Qg4 d6 6. Bb5+ Bd7 7. b3 Bxb5 8. c4
+Ba6 9. Qxg7 Kd7 10. Nc3 Nc6 11. Nd5 Rb8 12. Kd1 Nce7 13. d4 Nxd5 14. cxd5 h5
+15. Qxh8 Nf6 16. Qxb8 Ng4 17. Qxc7+ Kxc7 18. Kc2 Nxe3+ 19. Kd2 Kb8 20. fxe3
+exd5 21. dxc5 dxc5 22. g3 d4 23. b4 dxe3+ 24. Kxe3 b5 25. h3 axb4 26. Rd1 bxa3
+27. Rb1 b4 28. Bxa3 b3 29. Kf2 b2 30. Bxc5 Kc7 31. Ba7 Kc8 32. Bb6 Kb8 33. Bd4
+Kc7 34. Be5+ Kc8 35. Rxb2 Bc4 36. Rb8# 1-0
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "ChessML"]
+[Black "Stockfish 19"]
+[Result "0-1"]
+
+1. Nc3 c5 2. e3 e6 3. Bb5 Be7 4. Qh5 Kf8 5. Qxf7+ Kxf7 6. d3 a6 7. a3 Bf8 8.
+Ke2 b6 9. g4 g6 10. f4 axb5 11. g5 d5 12. Rb1 c4 13. Nxd5 cxd3+ 14. cxd3 Ra4
+15. Nc3 Ra8 16. Ra1 Ra6 17. Rb1 Be7 18. Nd5 Bf8 19. Nc3 Bb7 20. a4 Ke8 21. axb5
+Bxh1 22. Nd5 Ra4 23. Nc3 Ra8 24. Ra1 Rxa1 25. Nf3 h6 26. Nd4 hxg5 27. Nxe6 Qd7
+28. Nd4 g4 29. Nb3 Rxh2+ 30. Kf1 Qxd3+ 31. Kg1 g3 32. Nxa1 Rg2+ 33. Kxh1 Qf1#
+0-1
+
+[Event "ChessML Engine Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Stockfish 19"]
+[Black "ChessML"]
+[Result "1/2-1/2"]
+
+1. f4 e6 2. e3 Qh4+ 3. g3 Bc5 4. gxh4 a5 5. Qf3 d6 6. d4 Bd7 7. Qh3 Bc6 8. dxc5
+Be4 9. Kf2 Kd7 10. b4 dxc5 11. Ba3 axb4 12. Bb5+ Nc6 13. Bxc6+ bxc6 14. h5 Rxa3
+15. f5 Rxa2 16. Rxa2 Bxc2 17. fxe6+ Kc8 18. exf7+ Kb8 19. e4 Bxe4 20. f8=R+ Kb7
+21. Ra7+ Kxa7 22. Ra8+ Kb6 23. Ra6+ Kxa6 24. Qc8+ Ka7 25. Nf3 g6 26. Qxc7+ Ka6
+27. Qc8+ Ka7 28. hxg6 hxg6 29. Qd7+ Kb8 30. Qd6+ Kc8 31. Qe6+ Kb8 32. Qe8+ Kc7
+33. Qe5+ Kd7 34. Rd1+ Bd5 35. Qg7+ Ne7 36. Qxh8 Kc7 37. Re1 Be4 38. Qe5+ Kd7
+39. Qxc5 Kc7 40. Qxe7+ Kb8 41. Qxb4+ Kc7 42. Qe7+ Kb8 43. Qd8+ Ka7 44. Qd7+ Kb8
+45. Qe8+ Kc7 46. Qxe4 c5 47. Qe5+ Kd7 48. Qe8+ Kc7 49. Qe5+ Kd7 50. Qe8+ Kc7
+1/2-1/2
+

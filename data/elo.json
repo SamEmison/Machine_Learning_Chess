@@ -1,0 +1,23 @@
+{
+    "rating": 1079,
+    "engine_test_games": 8,
+    "engine_test_wins": 0,
+    "engine_test_draws": 1,
+    "engine_test_losses": 7,
+    "website_games": 0,
+    "website_wins": 0,
+    "website_draws": 0,
+    "website_losses": 0,
+    "rating_history": [
+        {
+            "rating": 938,
+            "previous_rating": null,
+            "reason": "Provisional estimate from Stockfish 19 test batch"
+        },
+        {
+            "rating": 1079,
+            "previous_rating": 938,
+            "reason": "Provisional estimate from Stockfish 19 test batch"
+        }
+    ]
+}
