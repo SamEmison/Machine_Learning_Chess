@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from model import ChessModel
-from game import choose_move
+from search import choose_move_search
 from elo import load_elo_data, record_game, set_rating
 
 
@@ -74,7 +74,7 @@ def play_game(engine, model, chessml_color, game_number):
             break
 
         if board.turn == chessml_color:
-            move = choose_move(board, model)
+            move = choose_move_search(board, model)
 
             if move is None or move not in board.legal_moves:
                 raise RuntimeError("ChessML did not produce a legal move.")
@@ -196,7 +196,7 @@ def main():
     rating = calculate_provisional_rating(results)
     set_rating(
         rating,
-        "Provisional estimate from Stockfish 19 test batch",
+        "Provisional estimate from Stockfish 19 test batch (lookahead depth 2)",
     )
 
     print(f"\nProvisional ChessML rating: {rating} Elo")

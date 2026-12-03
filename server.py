@@ -22,7 +22,7 @@ from starlette.routing import Route
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from game import choose_move
+from search import choose_move_search
 from model import ChessModel
 
 DATA_PATH = ROOT / "data" / "games.pgn"
@@ -136,7 +136,7 @@ async def make_move(request):
 
     board.push(move)
     if not finish_if_over(info):
-        board.push(choose_move(board, model))
+        board.push(choose_move_search(board, model))
         finish_if_over(info)
 
     return JSONResponse(state(request.path_params["game_id"], info))
