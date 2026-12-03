@@ -196,7 +196,7 @@ def main():
     rating = calculate_provisional_rating(results)
     set_rating(
         rating,
-        "Provisional estimate from Stockfish 19 test batch (lookahead depth 2)",
+        "Provisional estimate from Stockfish 19 test batch (lookahead depth 2, piece values)",
     )
 
     print(f"\nProvisional ChessML rating: {rating} Elo")

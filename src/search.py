@@ -7,10 +7,19 @@ import torch
 
 from model import encode_board
 
-MATE = 1000.0  # far above any model score, which stays between -1 and 1
+MATE = 1000.0  # far above any material or model score
+
+# Hand-written chess knowledge, not something the model learned.
+PIECE_VALUES = {
+    chess.PAWN: 1,
+    chess.KNIGHT: 3,
+    chess.BISHOP: 3,
+    chess.ROOK: 5,
+    chess.QUEEN: 9,
+}
 
 
-def choose_move_search(board, model, depth=2):
+def choose_move_search(board, model, depth=2, use_material=True):
     model.eval()
     best_move = None
     best_score = float("-inf")
@@ -18,7 +27,7 @@ def choose_move_search(board, model, depth=2):
     with torch.no_grad():
         for move in ordered_moves(board):
             board.push(move)
-            score = -negamax(board, model, depth - 1, float("-inf"), -best_score, 1)
+            score = -negamax(board, model, depth - 1, float("-inf"), -best_score, 1, use_material)
             board.pop()
 
             if score > best_score:
@@ -28,7 +37,7 @@ def choose_move_search(board, model, depth=2):
     return best_move
 
 
-def negamax(board, model, depth, alpha, beta, ply):
+def negamax(board, model, depth, alpha, beta, ply, use_material):
     """Score the position for the side to move, with alpha-beta pruning."""
     if not any(board.legal_moves):
         # Subtracting ply from MATE makes the quickest checkmate score best.
@@ -39,14 +48,14 @@ def negamax(board, model, depth, alpha, beta, ply):
         return 0.0
 
     if depth <= 0:
-        score = model(encode_board(board)).item()  # from White's point of view
+        score = evaluate(board, model, use_material)  # from White's point of view
         return score if board.turn == chess.WHITE else -score
 
     best = float("-inf")
 
     for move in ordered_moves(board):
         board.push(move)
-        score = -negamax(board, model, depth - 1, -beta, -alpha, ply + 1)
+        score = -negamax(board, model, depth - 1, -beta, -alpha, ply + 1, use_material)
         board.pop()
 
         best = max(best, score)
@@ -56,6 +65,25 @@ def negamax(board, model, depth, alpha, beta, ply):
             break  # the opponent would never allow this line
 
     return best
+
+
+def evaluate(board, model, use_material):
+    """Positive favors White, negative favors Black."""
+    score = model(encode_board(board)).item()
+
+    # The model's -1 to +1 score is worth at most one pawn either way, so
+    # material counts most and the model chooses between similar positions.
+    if use_material:
+        score += material_balance(board)
+
+    return score
+
+
+def material_balance(board):
+    return sum(
+        value * (len(board.pieces(piece, chess.WHITE)) - len(board.pieces(piece, chess.BLACK)))
+        for piece, value in PIECE_VALUES.items()
+    )
 
 
 def ordered_moves(board):

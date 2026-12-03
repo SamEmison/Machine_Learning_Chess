@@ -5,6 +5,10 @@ Example, from the project folder:
 
 To measure lookahead, use one model twice and search deeper with one side:
     python src/match.py checkpoints/chess_model.pt checkpoints/chess_model.pt --new-depth 2
+
+To measure the piece-value score, give it to one side only:
+    python src/match.py checkpoints/chess_model.pt checkpoints/chess_model.pt \
+        --old-depth 2 --new-depth 2 --new-material
 """
 import argparse
 import math
@@ -48,11 +52,11 @@ def random_opening(rng):
 
 
 def pick_move(board, player):
-    model, depth = player
-    # Depth 1 is the original move selection, with no lookahead.
-    if depth == 1:
+    model, depth, material = player
+    # Depth 1 without material is the original move selection.
+    if depth == 1 and not material:
         return choose_move(board, model)
-    return choose_move_search(board, model, depth)
+    return choose_move_search(board, model, depth, material)
 
 
 def play_game(opening, white, black):
@@ -114,6 +118,8 @@ def main():
     parser.add_argument("--seed", type=int, default=1, help="same seed, same openings")
     parser.add_argument("--old-depth", type=int, default=1, help="lookahead for the old player")
     parser.add_argument("--new-depth", type=int, default=1, help="lookahead for the new player")
+    parser.add_argument("--old-material", action="store_true", help="old player counts piece values")
+    parser.add_argument("--new-material", action="store_true", help="new player counts piece values")
     args = parser.parse_args()
 
     if args.games < 2 or args.games % 2:
@@ -121,8 +127,8 @@ def main():
     if args.old_depth < 1 or args.new_depth < 1:
         parser.error("depth must be at least 1")
 
-    old = (load_model(args.old_model), args.old_depth)
-    new = (load_model(args.new_model), args.new_depth)
+    old = (load_model(args.old_model), args.old_depth, args.old_material)
+    new = (load_model(args.new_model), args.new_depth, args.new_material)
     rng = random.Random(args.seed)
 
     wins = draws = losses = 0
